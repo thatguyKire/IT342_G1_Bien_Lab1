@@ -1,0 +1,518 @@
+/* Register.css - Clean Water Aesthetic for LabaLink */
+
+/* Import shared variables */
+:root {
+  --primary-blue: #2196F3;
+  --light-blue: #E3F2FD;
+  --medium-blue: #64B5F6;
+  --dark-blue: #1565C0;
+  --pure-white: #FFFFFF;
+  --soft-white: #FAFAFA;
+  --text-dark: #2C3E50;
+  --text-light: #546E7A;
+  --error-red: #F44336;
+  --success-green: #4CAF50;
+  --shadow-light: rgba(33, 150, 243, 0.1);
+  --shadow-medium: rgba(33, 150, 243, 0.2);
+  --gradient-primary: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+  --gradient-secondary: linear-gradient(135deg, #E3F2FD 0%, #FFFFFF 100%);
+}
+
+/* Main Container */
+.register-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--gradient-secondary);
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+/* Background Bubbles */
+.register-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubble {
+  position: absolute;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  opacity: 0.08;
+  animation: float 8s ease-in-out infinite;
+}
+
+.bubble-1 { width: 90px; height: 90px; top: 15%; left: 8%; animation-delay: 0s; }
+.bubble-2 { width: 130px; height: 130px; top: 65%; left: 85%; animation-delay: 1.5s; }
+.bubble-3 { width: 70px; height: 70px; top: 8%; right: 15%; animation-delay: 3s; }
+.bubble-4 { width: 110px; height: 110px; bottom: 25%; left: 3%; animation-delay: 4.5s; }
+.bubble-5 { width: 150px; height: 150px; top: 45%; right: 8%; animation-delay: 6s; }
+.bubble-6 { width: 80px; height: 80px; bottom: 15%; right: 25%; animation-delay: 7.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+  25% { transform: translateY(-15px) scale(1.05) rotate(90deg); }
+  50% { transform: translateY(-25px) scale(1.1) rotate(180deg); }
+  75% { transform: translateY(-15px) scale(1.05) rotate(270deg); }
+}
+
+/* Main Content */
+.register-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+/* Register Card */
+.register-card {
+  background: var(--pure-white);
+  border-radius: 28px;
+  box-shadow: 
+    0 25px 50px var(--shadow-light),
+    0 10px 20px var(--shadow-light);
+  padding: 45px 35px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.register-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradient-primary);
+  border-radius: 28px 28px 0 0;
+}
+
+/* Header Section */
+.register-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.logo-bubble {
+  width: 45px;
+  height: 45px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  position: relative;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.logo-bubble::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 29px;
+  height: 29px;
+  background: var(--pure-white);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.5);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 15px rgba(33, 150, 243, 0);
+  }
+}
+
+.logo-text {
+  font-size: 36px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.register-subtitle {
+  color: var(--text-light);
+  font-size: 15px;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+}
+
+/* Form Styles */
+.register-form {
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  letter-spacing: 0.4px;
+}
+
+.input-container {
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  padding: 18px 22px;
+  border: 2px solid #E8EEF3;
+  border-radius: 18px;
+  font-size: 16px;
+  color: var(--text-dark);
+  background: var(--soft-white);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: var(--primary-blue);
+  background: var(--pure-white);
+  box-shadow: 0 0 0 6px rgba(33, 150, 243, 0.08);
+  transform: translateY(-3px);
+}
+
+.form-input::placeholder {
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.input-ripple {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 0 0 18px 18px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.form-input:focus + .input-ripple {
+  transform: scaleX(1);
+}
+
+/* Role Selection */
+.role-selection {
+  margin-top: 12px;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--soft-white);
+  border: 2px solid #E8EEF3;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.radio-option:hover {
+  border-color: var(--medium-blue);
+  background: rgba(33, 150, 243, 0.02);
+}
+
+.radio-option.active {
+  border-color: var(--primary-blue);
+  background: rgba(33, 150, 243, 0.05);
+}
+
+.radio-option input[type="radio"] {
+  display: none;
+}
+
+.radio-custom {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #D1D5DB;
+  border-radius: 50%;
+  margin-right: 15px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.radio-option.active .radio-custom {
+  border-color: var(--primary-blue);
+  background: var(--primary-blue);
+}
+
+.radio-custom::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--pure-white);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.2s ease;
+}
+
+.radio-option.active .radio-custom::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.role-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.role-desc {
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+/* Register Button */
+.register-button {
+  width: 100%;
+  padding: 20px 28px;
+  background: var(--gradient-primary);
+  color: var(--pure-white);
+  border: none;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 10px 25px rgba(33, 150, 243, 0.35);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.register-button:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(33, 150, 243, 0.45);
+}
+
+.register-button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.register-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.register-button.loading {
+  pointer-events: none;
+}
+
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid var(--pure-white);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Messages */
+.error-message, .success-message {
+  padding: 15px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  border-left: 5px solid;
+  position: relative;
+}
+
+.error-message {
+  background: rgba(244, 67, 54, 0.08);
+  color: var(--error-red);
+  border-left-color: var(--error-red);
+  animation: shake 0.6s ease-in-out;
+}
+
+.success-message {
+  background: rgba(76, 175, 80, 0.08);
+  color: var(--success-green);
+  border-left-color: var(--success-green);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@keyframes slideIn {
+  0% { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Footer Section */
+.register-footer {
+  text-align: center;
+}
+
+.divider {
+  position: relative;
+  margin: 25px 0;
+  text-align: center;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #E8EEF3 50%, transparent 100%);
+}
+
+.divider span {
+  background: var(--pure-white);
+  padding: 0 20px;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-link {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.login-link a {
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.login-link a:hover {
+  color: var(--dark-blue);
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .register-content {
+    padding: 15px;
+    max-width: 100%;
+  }
+  
+  .register-card {
+    padding: 35px 25px;
+    border-radius: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .logo-text {
+    font-size: 30px;
+  }
+  
+  .form-input, .register-button {
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+  
+  .radio-option {
+    padding: 15px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 10px 0;
+  }
+  
+  .register-card {
+    padding: 30px 20px;
+  }
+  
+  .logo-container {
+    gap: 12px;
+  }
+  
+  .logo-bubble {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .logo-text {
+    font-size: 28px;
+  }
+}
