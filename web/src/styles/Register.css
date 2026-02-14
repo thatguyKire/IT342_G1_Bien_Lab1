@@ -20,7 +20,7 @@
 
 /* Main Container */
 .register-container {
-  min-height: 100vh;
+  height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;
@@ -28,7 +28,6 @@
   position: relative;
   background: var(--gradient-secondary);
   overflow: hidden;
-  padding: 20px 0;
 }
 
 /* Background Bubbles */

@@ -75,6 +75,9 @@ public class UserService implements UserDetailsService {
     }
     
     public Optional<User> findById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return userRepository.findById(id);
     }
     
@@ -97,6 +100,10 @@ public class UserService implements UserDetailsService {
     }
     
     public User updateWalletBalance(Long userId, BigDecimal amount) {
+        if (userId == null) {
+            throw new RuntimeException("User ID cannot be null");
+        }
+        
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         

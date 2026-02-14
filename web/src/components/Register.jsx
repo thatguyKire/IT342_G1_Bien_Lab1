@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/Register.css';
 
-const Register = () => {
+const Register = ({ onRegisterSuccess, onNavigateToLogin }) => {
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -46,25 +46,42 @@ const Register = () => {
     setSuccess('');
 
     try {
-      // API call will be implemented here
-      console.log('Registration attempt:', formData);
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      setSuccess('Account created successfully! Please login.');
-      // Reset form after success
-      setTimeout(() => {
-        setFormData({
-          username: '',
-          email: '',
-          password: '',
-          confirmPassword: '',
-          role: 'CUSTOMER'
-        });
-        setSuccess('');
-      }, 2000);
+      const response = await fetch('http://localhost:8080/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+          username: formData.username,
+          email: formData.email,
+          password: formData.password,
+          confirmPassword: formData.confirmPassword,
+          role: formData.role
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSuccess('Account created successfully! Redirecting to login...');
+        // Reset form and navigate to login after a short delay
+        setTimeout(() => {
+          setFormData({
+            username: '',
+            email: '',
+            password: '',
+            confirmPassword: '',
+            role: 'CUSTOMER'
+          });
+          onRegisterSuccess();
+        }, 1500);
+      } else {
+        setError(data.message || 'Registration failed. Please try again.');
+      }
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      setError('Connection error. Make sure the backend is running on http://localhost:8080');
+      console.error('Registration error:', err);
     } finally {
       setLoading(false);
     }
@@ -219,7 +236,7 @@ const Register = () => {
               <span>or</span>
             </div>
             <p className="login-link">
-              Already have an account? <a href="#login">Sign In</a>
+              Already have an account? <a href="#login" onClick={(e) => { e.preventDefault(); onNavigateToLogin(); }}>Sign In</a>
             </p>
           </div>
         </div>

@@ -1,25 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/Dashboard.css';
 
-const Dashboard = () => {
-  const [user, setUser] = useState({
-    username: 'john_doe',
-    email: 'john@example.com',
+const Dashboard = ({ userData, onLogout }) => {
+  const [user, setUser] = useState(() => userData || {
+    username: 'Loading...',
+    email: '',
     role: 'CUSTOMER',
-    walletBalance: 250.00
+    walletBalance: 0
   });
   
-  const [laundryItems, setLaundryItems] = useState([
+  const [laundryItems, _setLaundryItems] = useState([
     { id: 1, type: 'Washing', items: 'Shirts, Pants (5 items)', status: 'WASHING', timeLeft: '25 min', cost: 15.00 },
     { id: 2, type: 'Drying', items: 'Bedsheets (2 items)', status: 'DRYING', timeLeft: '10 min', cost: 10.00 },
     { id: 3, type: 'Ready', items: 'Towels (3 items)', status: 'READY', timeLeft: 'Ready!', cost: 8.00 }
   ]);
   
-  const [recentTransactions, setRecentTransactions] = useState([
+  const [recentTransactions, _setRecentTransactions] = useState([
     { id: 1, type: 'Laundry Service', amount: -15.00, date: '2026-02-14', time: '10:30 AM' },
     { id: 2, type: 'Wallet Top-up', amount: +50.00, date: '2026-02-13', time: '2:15 PM' },
     { id: 3, type: 'Laundry Service', amount: -12.00, date: '2026-02-12', time: '4:45 PM' }
   ]);
+
+  useEffect(() => {
+    // If userData is not passed as prop, fetch current user from backend
+    if (!userData) {
+      const fetchUserData = async () => {
+        try {
+          const response = await fetch('http://localhost:8080/api/user/me', {
+            method: 'GET',
+            credentials: 'include'
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+              setUser(data.data);
+            }
+          } else {
+            console.error('Failed to fetch user data');
+          }
+        } catch (err) {
+          console.error('Error fetching user data:', err);
+        }
+      };
+
+      fetchUserData();
+    }
+  }, []);
+
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -41,9 +69,18 @@ const Dashboard = () => {
     }
   };
 
-  const handleLogout = () => {
-    // Implement logout logic
-    console.log('Logging out...');
+  const handleLogout = async () => {
+    try {
+      // Call backend logout endpoint if available
+      await fetch('http://localhost:8080/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
+    // Call parent callback to handle logout
+    onLogout();
   };
 
   const handleTopUpWallet = () => {

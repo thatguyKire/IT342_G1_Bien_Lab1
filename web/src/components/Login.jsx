@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/Login.css';
 
-const Login = () => {
+const Login = ({ onLoginSuccess, onNavigateToRegister }) => {
   const [formData, setFormData] = useState({
     username: '',
     password: ''
@@ -23,15 +23,26 @@ const Login = () => {
     setError('');
 
     try {
-      // API call will be implemented here
-      console.log('Login attempt:', formData);
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Handle successful login
-      alert('Login successful!');
-    } catch {
-      setError('Login failed. Please check your credentials.');
+      const response = await fetch('http://localhost:8080/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(formData)
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        // Login successful - call parent callback with user data
+        onLoginSuccess(data.data);
+      } else {
+        setError(data.message || 'Login failed. Please check your credentials.');
+      }
+    } catch (err) {
+      setError('Connection error. Make sure the backend is running on http://localhost:8080');
+      console.error('Login error:', err);
     } finally {
       setLoading(false);
     }
@@ -117,7 +128,7 @@ const Login = () => {
               <span>or</span>
             </div>
             <p className="register-link">
-              Don't have an account? <a href="#register">Create Account</a>
+              Don't have an account? <a href="#register" onClick={(e) => { e.preventDefault(); onNavigateToRegister(); }}>Create Account</a>
             </p>
           </div>
         </div>

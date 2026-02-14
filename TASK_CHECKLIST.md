@@ -1,13 +1,12 @@
 # Lab 2 Task Checklist
 
 ## DONE
-
-
-
-## IN-PROGRESS
 login page
 register page
-profile page 
+dashboard
+backend
+## IN-PROGRESS
+android login , register , dashboard
+
 
 ## TODO
-backend
